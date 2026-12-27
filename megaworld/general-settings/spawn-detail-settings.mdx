@@ -10,7 +10,7 @@ This component is used for **Unity/Terrain Detail** prototypes in tools such as 
 ## Settings
 
 - **Use Random Opacity** randomizes the written detail strength per pixel. This helps break up uniform coverage and makes grass feel less repetitive.
-- **Density (%)** sets the target as a percentage of the **Max Instances Per Cell** value in Grass Spawn preferences. For example, 40% with a maximum of 10 gives a target of four instances before mask and random variation.
+- **Density** sets the native Detail Map value before mask and random variation. The slider follows the active Terrain's scatter limit; each destination Terrain clamps the value to its own limit.
 - **Failure Rate (%)** adds an extra chance to skip spawning on a pixel. Higher values create a sparser result.
 
 ## How it works
@@ -22,7 +22,7 @@ This component is used for **Unity/Terrain Detail** prototypes in tools such as 
 - Mask fitness also controls a separate random rejection, so soft mask edges both thin the density and increase the chance of an empty cell.
 - Stamping writes the calculated value into the selected prototype's detail layer within the area; it is not added to the existing value. Different groups sharing the same terrain detail prototype therefore affect the same layer.
 
-For layered vegetation, use distinct prototypes and tune each prototype's mask stack and settings. Noise creates irregular patches, while a slope filter can reduce coverage on steep rock. The Terrain must use **Instance Count** scatter mode; make sure its vegetation renderer is enabled and refresh its terrain data after edits.
+For layered vegetation, use distinct prototypes and tune each prototype's mask stack and settings. Noise creates irregular patches, while a slope filter can reduce coverage on steep rock. Both **Instance Count** and **Coverage** scatter modes are supported; make sure its vegetation renderer is enabled and refresh its terrain data after edits.
 
 <Note>
   Use **Use Random Opacity** together with a medium **Density** when you want natural grass variation. Increase **Failure Rate (%)** when you want more empty patches without changing the overall mask shape.
@@ -44,4 +44,4 @@ Keep related variants in the same species group when they use the same habitat m
 
 Evaluate from the intended camera distance. Use larger recognizable plants as accents, smaller variants as connected ground cover, and retain patches of exposed ground and rock rather than producing a uniform carpet. Inspect each layer alone, then compare the final mixture against the reference.
 
-In the installed GrassStamper implementation, Max Instances Per Cell comes from the shared Grass Spawn preferences. It is not a separate per-group value. Species/variation density and masks remain per-prototype; do not increase the shared maximum just to compensate for one weak mask.
+Density and masks are per-prototype. Coverage mode values represent coverage rather than instance counts.

@@ -15,7 +15,7 @@ This guide walks you through setting up a grass detail pass using the **Grass St
 You need:
 
 - A Unity project with MegaWorld installed.
-- A Unity Terrain in your scene. Set its detail scatter mode to **Instance Count**; Coverage mode is not supported by MegaWorld grass spawning.
+- A Unity Terrain in your scene. Both **Instance Count** and **Coverage** detail scatter modes are supported.
 - At least one terrain detail prototype, added in the Terrain Inspector or synchronized with **Add Missing Resources** from the MegaWorld group.
 
 ---
@@ -48,7 +48,7 @@ Assign a mesh prefab or texture, then use **Add Missing Resources** if it is not
 
 In the prototype settings, expand **Spawn Detail Settings**:
 
-- **Density (%)** — percentage of **Max Instances Per Cell** in Grass Spawn preferences, before mask and random effects. For example, 50% of a maximum of 10 is a target of 5.
+- **Density** — native Detail Map value before mask and random effects. The maximum is determined by the Terrain scatter mode.
 - **Use Random Opacity** — adds variation so cells at the same filter fitness get different counts, breaking up a uniform look.
 - **Failure Rate** — randomly zeroes some cells to create natural sparse gaps.
 
